@@ -10,6 +10,10 @@
       "destination": "/confidentialite.html"
     },
     {
+      "source": "/blog/comment-masser-les-pieds",
+      "destination": "/blog/comment-masser-les-pieds.html"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/blog/article.html?slug=:slug"
     },

@@ -212,10 +212,21 @@ document.querySelectorAll('.hoverable').forEach(el => {
     return '';
   }
 
+  // Articles en page statique (contenu interactif), absents de Supabase
+  const STATIC_ARTICLES = [{
+    slug: 'comment-masser-les-pieds',
+    titre: "Comment masser les pieds de quelqu'un ? Les gestes simples",
+    categorie: 'Pratique',
+    published_at: '2026-12-25T12:00:00Z',
+    sections: [{ content: "<p>Séance guidée avec minuteur, 7 gestes lents et pied à toucher : l'ordre à suivre, la pression à exercer et les cas où s'abstenir.</p>" }]
+  }];
+
   sb.from('articles_blog').select('*').eq('statut', 'publie').order('published_at', { ascending: false })
     .then(({ data, error }) => {
       if (error) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">Erreur de chargement des articles.</div>'; return; }
-      if (!data || !data.length) {
+      data = (data || []).concat(STATIC_ARTICLES.filter(s => !(data || []).some(a => a.slug === s.slug)))
+        .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+      if (!data.length) {
         grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">Aucun article publié pour l\'instant.<br>Revenez bientôt !</div>';
         return;
       }
