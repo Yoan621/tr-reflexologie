@@ -38,6 +38,15 @@ a:hover{color:#6E7F5E}
 .voucher-pay{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:8px;padding:12px 8px;white-space:nowrap;background:#405035;color:#F6EEE0;border-radius:999px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:center;transition:background .15s ease}
 .voucher-pay:hover,.voucher-pay:focus-visible{background:#2F3B27;color:#F6EEE0}
 .voucher-card{min-width:0;background:#FDFBF6;border:1px solid #E6DECE;border-radius:8px;padding:32px 20px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.voucher-card{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+@keyframes voucher-bounce{0%{transform:translateY(0)}30%{transform:translateY(-16px)}50%{transform:translateY(-4px)}70%{transform:translateY(-11px)}85%{transform:translateY(-6px)}100%{transform:translateY(-8px)}}
+@media(hover:hover){
+.voucher-card:hover{transform:translateY(-8px);box-shadow:0 14px 28px rgba(29,34,24,.16)!important}
+/* garde le survol quand la carte monte au-dessus du curseur (évite le clignotement en bas) */
+.voucher-card:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.voucher-card:hover{animation:voucher-bounce .7s ease-out}}
+@media(prefers-reduced-motion:reduce){.voucher-card,.voucher-card:hover{transition:none;transform:none}}
 .nav-soins-wrap{position:relative}
 .nav-soins-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#FDFBF6;border:1px solid #E0D7C4;border-radius:8px;padding:10px;min-width:230px;box-shadow:0 8px 24px rgba(29,34,24,.14);z-index:40;flex-direction:column;gap:2px}
 .nav-soins-wrap:hover .nav-soins-menu,.nav-soins-menu.open{display:flex}
