@@ -20,6 +20,31 @@
   let viewMonth = today.getMonth();
   let selectedDate = null;
 
+  // Liens de paiement SumUp, par tarif (les memes que sur bons-cadeaux.html).
+  const PAY_LINKS = {
+    35: 'https://pay.sumup.com/r/s/QOP3H91Q',
+    50: 'https://pay.sumup.com/r/s/Q0SF3PEW',
+    75: 'https://pay.sumup.com/r/s/QLH1TPGA',
+    140: 'https://pay.sumup.com/r/s/QS7SIE07',
+  };
+
+  // Bouton de paiement facultatif, affiche sous le message de confirmation.
+  function appendPayButton(prix) {
+    const url = PAY_LINKS[prix];
+    if (!url) return;
+    const link = document.createElement('a');
+    link.id = 'booking-pay-link';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Payer en ligne · ' + prix + ' €';
+    link.style.cssText = 'display:flex;align-items:center;justify-content:center;margin-top:14px;padding:12px 20px;min-height:46px;box-sizing:border-box;background:#F6EEE0;color:#2F3B27;border-radius:999px;font-size:13px;font-weight:500;text-align:center;text-decoration:none';
+    const note = document.createElement('span');
+    note.style.cssText = 'display:block;margin-top:8px;font-size:12.5px;line-height:1.5';
+    note.textContent = 'Facultatif : vous pouvez aussi régler en espèces au cabinet. Indiquez le même nom que pour votre réservation.';
+    confirmed.append(link, note);
+  }
+
   function slotsForDay(dow) {
     // dow: 0=dim 1=lun 2=mar 3=mer 4=jeu 5=ven 6=sam
     if (dow >= 2 && dow <= 5) {
@@ -273,6 +298,7 @@
       form.reset();
       confirmed.style.display = 'block';
       confirmed.textContent = 'Demande envoyée, ' + recap.textContent + '. Vous recevrez une confirmation par email.';
+      appendPayButton(prix);
       // Recharge les creneaux : celui qui vient d'etre pris passe en "Non disponible".
       renderSlots(selectedDate, true);
     } catch (err) {

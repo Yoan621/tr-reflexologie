@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bons cadeaux · Réflexologue à Tavel – TR Réflexologie</title>
-<meta name="description" content="Offrez une séance de réflexologie à Tavel : bons cadeaux de 35€, 50€ ou 75€, valables sur tous les soins proposés par Nathalie.">
+<meta name="description" content="Offrez une séance de réflexologie à Tavel : bons cadeaux de 35€, 50€, 75€ ou 140€, paiement en ligne, valables sur tous les soins proposés par Nathalie.">
 <link rel="canonical" href="https://tr-reflexologie.com/bons-cadeaux.html">
 <link rel="icon" href="assets/favicons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TR Réflexologie">
 <meta property="og:title" content="Bons cadeaux · Réflexologue à Tavel – TR Réflexologie">
-<meta property="og:description" content="Offrez une séance de réflexologie à Tavel : bons cadeaux de 35€, 50€ ou 75€, valables sur tous les soins proposés par Nathalie.">
+<meta property="og:description" content="Offrez une séance de réflexologie à Tavel : bons cadeaux de 35€, 50€, 75€ ou 140€, paiement en ligne, valables sur tous les soins proposés par Nathalie.">
 <meta property="og:image" content="assets/favicons/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,12 @@ body{margin:0;background:#F6EEE0;font-family:'Lexend Exa',system-ui,sans-serif;c
 a{color:#405035;text-decoration:none}
 a:hover{color:#6E7F5E}
 *{box-sizing:border-box}
-.voucher-card{flex:1 1 240px;min-width:220px;background:#FDFBF6;border:1px solid #E6DECE;border-radius:8px;padding:32px 26px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.voucher-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:960px){.voucher-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.voucher-grid{grid-template-columns:1fr}}
+.voucher-pay{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:8px;padding:12px 8px;white-space:nowrap;background:#405035;color:#F6EEE0;border-radius:999px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:center;transition:background .15s ease}
+.voucher-pay:hover,.voucher-pay:focus-visible{background:#2F3B27;color:#F6EEE0}
+.voucher-card{min-width:0;background:#FDFBF6;border:1px solid #E6DECE;border-radius:8px;padding:32px 20px;display:flex;flex-direction:column;gap:10px;text-align:center}
 .nav-soins-wrap{position:relative}
 .nav-soins-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#FDFBF6;border:1px solid #E0D7C4;border-radius:8px;padding:10px;min-width:230px;box-shadow:0 8px 24px rgba(29,34,24,.14);z-index:40;flex-direction:column;gap:2px}
 .nav-soins-wrap:hover .nav-soins-menu,.nav-soins-menu.open{display:flex}
@@ -111,21 +116,30 @@ a:hover{color:#6E7F5E}
 </section>
 
 <section style="padding:clamp(20px,3vw,32px) clamp(20px,4vw,64px) clamp(56px,7vw,96px);max-width:1080px;margin:0 auto">
-<div style="display:flex;gap:24px;flex-wrap:wrap">
+<div class="voucher-grid">
 <div class="voucher-card">
 <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8A8B78">Découverte</span>
 <span style="font-family:'Honacu',serif;font-size:42px;line-height:1;color:#2F3B27">35 €</span>
 <span style="font-size:14px;color:#5A5F4C">Séance de 30 minutes</span>
+<a href="https://pay.sumup.com/r/s/QOP3H91Q" target="_blank" rel="noopener" class="voucher-pay" aria-label="Payer en ligne le bon cadeau de 35 €">Payer en ligne</a>
 </div>
 <div class="voucher-card" style="border-color:#405035;box-shadow:0 2px 0 #405035">
 <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8A8B78">Séance complète</span>
 <span style="font-family:'Honacu',serif;font-size:42px;line-height:1;color:#2F3B27">50 €</span>
 <span style="font-size:14px;color:#5A5F4C">Séance d'1 heure</span>
+<a href="https://pay.sumup.com/r/s/Q0SF3PEW" target="_blank" rel="noopener" class="voucher-pay" aria-label="Payer en ligne le bon cadeau de 50 €">Payer en ligne</a>
 </div>
 <div class="voucher-card">
 <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8A8B78">Immersion</span>
 <span style="font-family:'Honacu',serif;font-size:42px;line-height:1;color:#2F3B27">75 €</span>
 <span style="font-size:14px;color:#5A5F4C">Séance de 2 heures</span>
+<a href="https://pay.sumup.com/r/s/QLH1TPGA" target="_blank" rel="noopener" class="voucher-pay" aria-label="Payer en ligne le bon cadeau de 75 €">Payer en ligne</a>
+</div>
+<div class="voucher-card">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8A8B78">Forfait</span>
+<span style="font-family:'Honacu',serif;font-size:42px;line-height:1;color:#2F3B27">140 €</span>
+<span style="font-size:14px;color:#5A5F4C">3 séances d'1 heure</span>
+<a href="https://pay.sumup.com/r/s/QS7SIE07" target="_blank" rel="noopener" class="voucher-pay" aria-label="Payer en ligne le bon cadeau de 140 €">Payer en ligne</a>
 </div>
 </div>
 </section>
@@ -137,18 +151,18 @@ a:hover{color:#6E7F5E}
 <div style="display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;gap:14px;align-items:flex-start">
 <span style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#405035;color:#F6EEE0;display:flex;align-items:center;justify-content:center;font-size:13px;font-family:'Honacu',serif">1</span>
-<p style="margin:0;font-size:15.5px;line-height:1.8;color:#3E4335">Contactez le cabinet par téléphone ou par email pour réserver le montant souhaité (35 €, 50 € ou 75 €).</p>
+<p style="margin:0;font-size:15.5px;line-height:1.8;color:#3E4335">Choisissez le montant (35 €, 50 €, 75 € ou 140 €) et payez en ligne par carte, ou contactez le cabinet pour régler en espèces.</p>
 </div>
 <div style="display:flex;gap:14px;align-items:flex-start">
 <span style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#405035;color:#F6EEE0;display:flex;align-items:center;justify-content:center;font-size:13px;font-family:'Honacu',serif">2</span>
-<p style="margin:0;font-size:15.5px;line-height:1.8;color:#3E4335">Le bon vous est remis en main propre au cabinet, ou envoyé par email pour l'offrir à distance.</p>
+<p style="margin:0;font-size:15.5px;line-height:1.8;color:#3E4335">Après un paiement en ligne, <a href="mailto:trreflexologie@gmail.com?subject=Bon%20cadeau%20pay%C3%A9%20en%20ligne&amp;body=Bonjour%2C%0A%0AJe%20viens%20de%20payer%20un%20bon%20cadeau%20en%20ligne.%0AMontant%20%3A%20%0ANom%20de%20l%27acheteur%20%3A%20%0ANom%20du%20b%C3%A9n%C3%A9ficiaire%20%3A%20%0AEmail%20o%C3%B9%20envoyer%20le%20bon%20%3A%20" style="color:#405035;text-decoration:underline">écrivez au cabinet</a> avec votre nom, le montant et le nom du bénéficiaire. Le bon vous est envoyé par email ou remis en main propre.</p>
 </div>
 <div style="display:flex;gap:14px;align-items:flex-start">
 <span style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#405035;color:#F6EEE0;display:flex;align-items:center;justify-content:center;font-size:13px;font-family:'Honacu',serif">3</span>
 <p style="margin:0;font-size:15.5px;line-height:1.8;color:#3E4335">La personne qui le reçoit prend rendez-vous directement au cabinet, du mardi au samedi matin.</p>
 </div>
 </div>
-<p style="margin:6px 0 0;font-size:13.5px;line-height:1.6;color:#5A5F4C">Paiement en espèces à la remise du bon. Facture disponible sur simple demande.</p>
+<p style="margin:6px 0 0;font-size:13.5px;line-height:1.6;color:#5A5F4C">Paiement en ligne sécurisé par SumUp, ou en espèces à la remise du bon. Facture disponible sur simple demande.</p>
 </div>
 </section>
 
